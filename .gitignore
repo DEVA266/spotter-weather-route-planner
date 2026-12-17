@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.sqlite3
+node_modules/
+dist/
+.ruff_cache/
+test-results/
+playwright-report/
+staticfiles/
+.cache/

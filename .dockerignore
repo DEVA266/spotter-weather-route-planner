@@ -1,0 +1,15 @@
+**
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!backend/planner/
+!backend/planner/*.py
+!backend/planner/demo.json
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/*.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/public/
+!frontend/public/**
