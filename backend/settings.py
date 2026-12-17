@@ -12,6 +12,8 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or (
 ALLOWED_HOSTS = os.getenv(
     "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver"
 ).split(",")
+if render_hostname := os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(render_hostname)
 TOMTOM_API_KEY = os.getenv("TOMTOM_API_KEY", "")
 ROOT_URLCONF = "urls"
 INSTALLED_APPS = ["rest_framework", "planner", "django.contrib.staticfiles"]

@@ -10,3 +10,5 @@ test-results/
 playwright-report/
 staticfiles/
 .cache/
+fs-assessment-spotter.pdf
+docs/spotter-walkthrough.mp4

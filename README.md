@@ -74,6 +74,8 @@ Example demo request body, replacing departure with an upcoming UTC time
 
 The Dockerfile builds React and serves it and Django together with Gunicorn and WhiteNoise. Use a single instance with writable ephemeral cache storage. For multiple instances, use a shared Django cache. Set DJANGO_SECRET_KEY to a random private value, DJANGO_ALLOWED_HOSTS to the public hostname and TOMTOM_API_KEY to a server-only key. Set DJANGO_DEBUG=False. Configure HTTPS on the hosting platform and use /api/health/ for checks. Keep .env out of source control.
 
+The repository includes a Render Blueprint for a free Docker web service. In Render, create a Blueprint from this repository and supply the TomTom API key as a service secret. Render supplies the public hostname and generates Django's secret key. Once the service is live, test a live route and the forecast timeline using its public URL.
+
 Before a public launch check routing and tile service terms, quota and attribution requirements. Open-Meteo usage depends on location count even with batching. The free endpoint is for non-commercial applications. This planning exercise does not certify legal truck access, hours of service, local restrictions or driving safety.
 
 ## Data and credits
