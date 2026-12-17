@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "buildCommand": "cd frontend && npm ci && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "backend/**",
+      "maxDuration": 120
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*/",
+      "destination": "/api/index?endpoint=:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?endpoint=:path*"
+    }
+  ]
+}

@@ -37,6 +37,8 @@ REST_FRAMEWORK = {
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
-        "LOCATION": str(BASE_DIR / ".cache"),
+        "LOCATION": "/tmp/spotter-cache"
+        if os.getenv("VERCEL")
+        else str(BASE_DIR / ".cache"),
     }
 }

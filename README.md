@@ -4,6 +4,8 @@ Compare three road corridors using the forecast when the driver reaches each sto
 
 ![Demo trip on the desktop map](docs/demo.png)
 
+[Open the hosted planner](https://spotter-weather-planner.vercel.app)
+
 ## Run locally
 
 Use Python 3.12 and Node 24. From the project root on Linux or macOS run
@@ -46,7 +48,7 @@ React + TypeScript → Django REST Framework → TomTom / Open-Meteo. The backen
 | GET /api/health/ | Whether live credentials are configured |
 | GET /api/search/?q=Chicago | Named location candidates with longitude, latitude and available zone |
 | POST /api/plan/ | Ranked alternatives, selected ID or null, progress, ETA weather and exposure |
-| GET /api/forecast/{id}/ | Shared corridor grid and 49 hourly frames, using a temporary plan ID valid for one hour |
+| GET /api/forecast/{id}/ | Shared corridor grid and 49 hourly frames, using a signed forecast grid valid for one hour |
 
 Example demo request body, replacing departure with an upcoming UTC time
 
@@ -72,7 +74,7 @@ Example demo request body, replacing departure with an upcoming UTC time
 
 ## Deploy
 
-The Dockerfile builds React and serves it and Django together with Gunicorn and WhiteNoise. Use a single instance with writable ephemeral cache storage. For multiple instances, use a shared Django cache. Set DJANGO_SECRET_KEY to a random private value, DJANGO_ALLOWED_HOSTS to the public hostname and TOMTOM_API_KEY to a server-only key. Set DJANGO_DEBUG=False. Configure HTTPS on the hosting platform and use /api/health/ for checks. Keep .env out of source control.
+The Dockerfile builds React and serves it and Django together with Gunicorn and WhiteNoise. Use a single instance with writable ephemeral cache storage. Forecast links carry a signed grid so separate serverless instances can serve a trip. Set DJANGO_SECRET_KEY and TOMTOM_API_KEY as sensitive production variables in Vercel. Set DJANGO_SECRET_KEY to a random private value, DJANGO_ALLOWED_HOSTS to the public hostname and TOMTOM_API_KEY to a server-only key. Set DJANGO_DEBUG=False. Configure HTTPS on the hosting platform and use /api/health/ for checks. Keep .env out of source control.
 
 The repository includes a Render Blueprint for a free Docker web service. In Render, create a Blueprint from this repository and supply the TomTom API key as a service secret. Render supplies the public hostname and generates Django's secret key. Once the service is live, test a live route and the forecast timeline using its public URL.
 

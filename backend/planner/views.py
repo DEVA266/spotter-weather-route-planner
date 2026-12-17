@@ -4,7 +4,7 @@ from math import isfinite
 
 import httpx
 from django.conf import settings
-from django.core.cache import cache
+from django.core import signing
 from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -89,7 +89,8 @@ def plan(request):
 
 @endpoint("GET")
 def forecast(request, token):
-    args = cache.get("grid:" + token)
-    if not args:
+    try:
+        args = signing.loads(token, max_age=3600)
+    except signing.BadSignature:
         raise providers.Unavailable("Forecast expired. Recalculate routes to refresh.")
     return providers.cached(("grid-data-v3", token), lambda: trip.corridor(*args))

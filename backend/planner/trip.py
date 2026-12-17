@@ -2,9 +2,8 @@ import json
 import math
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from uuid import uuid4
+from django.core import signing
 
-from django.core.cache import cache
 
 from . import domain, providers
 
@@ -79,9 +78,17 @@ def plan(data):
         r["id"] = i
         domain.summarize(r, data["load"])
     best = domain.rank(routes)
-    token = uuid4().hex
-    cache.set(
-        "grid:" + token, ([r["path"] for r in routes], base, demo, data["load"]), 3600
+    # Serverless invocations can run on different hosts. Sign compact grid coordinates.
+    result, coords = grid([r["path"] for r in routes])
+    token = signing.dumps(
+        [
+            result,
+            [[round(x, 5), round(y, 5)] for x, y in coords],
+            base.isoformat(),
+            demo,
+            data["load"],
+        ],
+        compress=True,
     )
     return dict(
         id=token, routes=routes, best=best, base=base, demo=demo, load=data["load"]
@@ -133,8 +140,8 @@ def grid(paths):
     ), [(x * step, lat(y * step)) for x, y in cells]
 
 
-def corridor(paths, base, demo, load):
-    result, coords = grid(paths)
+def corridor(result, coords, base, demo, load):
+    base = datetime.fromisoformat(base)
     if not demo:
         series = providers.forecasts(coords, base, base + timedelta(hours=48))
     frames = []

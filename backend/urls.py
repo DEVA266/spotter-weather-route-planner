@@ -16,5 +16,5 @@ urlpatterns = [
     path("api/health/", views.health),
     path("api/search/", views.search),
     path("api/plan/", views.plan),
-    path("api/forecast/<slug:token>/", views.forecast),
+    path("api/forecast/<str:token>/", views.forecast),
 ]
